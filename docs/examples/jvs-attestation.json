@@ -46,7 +46,7 @@
   },
   "validFrom": "2026-05-04T00:00:00Z",
   "credentialSubject": {
-    "id": "https://us-central1-jassguru.cloudfunctions.net/mcp",
+    "id": "https://jasswiki.ch/mcp",
     "type": "MCPServer",
     "name": "JassWiki Authority MCP",
     "operator": {

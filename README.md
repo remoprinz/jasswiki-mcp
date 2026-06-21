@@ -34,7 +34,7 @@ Add to `claude_desktop_config.json` (`~/Library/Application Support/Claude/` on 
       "args": [
         "-y",
         "mcp-remote",
-        "https://us-central1-jassguru.cloudfunctions.net/mcp/sse"
+        "https://jasswiki.ch/mcp/sse"
       ]
     }
   }
@@ -46,9 +46,9 @@ Restart Claude Desktop. The `jasswiki` server will appear with two tools.
 ### Direct SSE / HTTP (for any MCP-compatible client)
 
 ```
-SSE Endpoint:    https://us-central1-jassguru.cloudfunctions.net/mcp/sse
-Messages POST:   https://us-central1-jassguru.cloudfunctions.net/mcp/messages
-Health:          https://us-central1-jassguru.cloudfunctions.net/mcp/health
+SSE Endpoint:    https://jasswiki.ch/mcp/sse
+Messages POST:   https://jasswiki.ch/mcp/messages
+Health:          https://jasswiki.ch/mcp/health
 Manifest:        https://jasswiki.ch/.well-known/mcp.json
 Authority:       https://jassverband.ch/.well-known/mcp-authority.json
 DID Document:    https://jassverband.ch/.well-known/did.json

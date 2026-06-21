@@ -9,7 +9,7 @@
 | **Version** | 0.1 |
 | **Date** | 2026-05-11 |
 | **Canonical URL** | `https://agenticrelations.ch/specs/amcp/v0.1` |
-| **Reference Implementation** | `did:web:jassverband.ch` attesting `https://us-central1-jassguru.cloudfunctions.net/mcp` |
+| **Reference Implementation** | `did:web:jassverband.ch` attesting `https://jasswiki.ch/mcp` |
 | **License** | CC-BY 4.0 |
 
 ---
@@ -111,7 +111,7 @@ The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **
    ┌──────────────────────────┐
    │      MCP Server          │
    │  jasswiki MCP at         │
-   │  cloudfunctions.net/mcp  │
+   │  jasswiki.ch/mcp         │
    └──────────────────────────┘
 
    Discovery:
@@ -406,8 +406,8 @@ A live production reference implementation is operated jointly by the Jassverban
 |---|---|
 | Authority DID document | `https://jassverband.ch/.well-known/did.json` |
 | Attestation VC | `https://jassverband.ch/.well-known/mcp-authority.json` |
-| MCP server endpoint (Streamable HTTP) | `https://us-central1-jassguru.cloudfunctions.net/mcp/http` |
-| MCP server endpoint (SSE legacy) | `https://us-central1-jassguru.cloudfunctions.net/mcp/sse` |
+| MCP server endpoint (Streamable HTTP) | `https://jasswiki.ch/mcp/http` |
+| MCP server endpoint (SSE legacy) | `https://jasswiki.ch/mcp/sse` |
 | Server manifest | `https://jasswiki.ch/.well-known/mcp.json` |
 | Server card (Glama-compatible) | `https://jasswiki.ch/.well-known/mcp/server-card.json` |
 | Official MCP Registry entry | `https://registry.modelcontextprotocol.io/v0/servers/ch.jassverband/jasswiki` |

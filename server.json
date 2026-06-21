@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "sse",
-      "url": "https://us-central1-jassguru.cloudfunctions.net/mcp/sse"
+      "url": "https://jasswiki.ch/mcp/sse"
     }
   ]
 }
