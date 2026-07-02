@@ -8,7 +8,7 @@
 [![MCP](https://img.shields.io/badge/MCP-1.0-blue.svg)](https://modelcontextprotocol.io)
 [![Authority](https://img.shields.io/badge/attested--by-did%3Aweb%3Ajassverband.ch-success.svg)](https://jassverband.ch/.well-known/mcp-authority.json)
 
-JassWiki MCP gibt KI-Assistenten (Claude, ChatGPT-Connectors, Perplexity, Gemini Agentspace) direkten Zugriff auf die offizielle Schweizer Jass-Wissensbasis: 520+ kuratierte Artikel zu Regeln, Spielvarianten, Terminologie, Geschichte und Taktik. Inhalte sind durch den **Jassverband Schweiz** (Wikidata: [Q139042763](https://www.wikidata.org/wiki/Q139042763)) als offizielle Wissens-Quelle attestiert.
+JassWiki MCP gibt KI-Assistenten (Claude, ChatGPT-Connectors, Perplexity, Gemini Agentspace) direkten Zugriff auf die offizielle Schweizer Jass-Wissensbasis: 230+ kuratierte Artikel zu Regeln, Spielvarianten, Terminologie, Geschichte und Taktik. Inhalte sind durch den **Jassverband Schweiz** (Wikidata: [Q139042763](https://www.wikidata.org/wiki/Q139042763)) als offizielle Wissens-Quelle attestiert.
 
 **This is the first production deployment of the [AMCP v0.1 specification](#specification-amcp-v01-authority-mcp), developed by [Agentic Relations](https://agenticrelations.ch) (Architect: Remo Prinz). It demonstrates how organisations and federations can become cryptographically verifiable knowledge sources for AI agents — beyond traditional SEO and brand visibility.**
 
@@ -22,32 +22,28 @@ JassWiki MCP gibt KI-Assistenten (Claude, ChatGPT-Connectors, Perplexity, Gemini
 
 ## Installation
 
-### Claude Desktop (Streamable HTTP via mcp-remote)
+**Endpoint (Streamable HTTP):** `https://jasswiki.ch/mcp/http` — no auth, no API key.
 
-Add to `claude_desktop_config.json` (`~/Library/Application Support/Claude/` on macOS):
+### Claude (claude.ai / Desktop)
 
-```json
-{
-  "mcpServers": {
-    "jasswiki": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://jasswiki.ch/mcp/sse"
-      ]
-    }
-  }
-}
+Settings → Connectors → *Add custom connector* → URL `https://jasswiki.ch/mcp/http`.
+
+### ChatGPT (Apps & Connectors)
+
+Settings → Connectors → *Add custom app/connector* → URL `https://jasswiki.ch/mcp/http` (requires a paid plan; enable Developer Mode if needed).
+
+### Claude Code (CLI)
+
+```bash
+claude mcp add --transport http jasswiki https://jasswiki.ch/mcp/http
 ```
 
-Restart Claude Desktop. The `jasswiki` server will appear with two tools.
+After connecting, the `jasswiki` server exposes three tools.
 
-### Direct SSE / HTTP (for any MCP-compatible client)
+### Reference URLs (any MCP-compatible client)
 
 ```
-SSE Endpoint:    https://jasswiki.ch/mcp/sse
-Messages POST:   https://jasswiki.ch/mcp/messages
+MCP Endpoint:    https://jasswiki.ch/mcp/http   (Streamable HTTP)
 Health:          https://jasswiki.ch/mcp/health
 Manifest:        https://jasswiki.ch/.well-known/mcp.json
 Authority:       https://jassverband.ch/.well-known/mcp-authority.json
@@ -58,12 +54,20 @@ DID Document:    https://jassverband.ch/.well-known/did.json
 
 ## Tools
 
-### `search_jass_knowledge(query, limit?)`
-Fuzzy-search across the official JassWiki encyclopedia (520+ articles). Returns matching titles, IDs, URLs, and content excerpts.
+### `show_jass_card(query)`
+Render an official **branded JassWiki knowledge card** (jasswiki.ch UI, via the MCP Apps extension / SEP-1865) for a Swiss Jass term, rule, variant or question — with definition, category, related terms and source link. This is the default answer path in hosts that support MCP Apps.
 
 **Example:**
 ```
-search_jass_knowledge(query="Schieber-Regeln", limit=3)
+show_jass_card(query="Karte fällt runter")
+```
+
+### `search_jass_knowledge(query, limit?)`
+Semantic search across the official JassWiki encyclopedia (230+ articles, Pinecone-backed with keyword fallback). Understands natural-language questions. Returns matching titles, IDs, URLs, and content excerpts.
+
+**Example:**
+```
+search_jass_knowledge(query="Was gilt, wenn eine Karte runterfällt?", limit=3)
 ```
 
 ### `get_term_details(id)`
@@ -150,7 +154,7 @@ nacl.signing.VerifyKey(public_key).verify(hash_data, signature)
 print('✓ W3C VC verified — JassWiki MCP is officially attested by Jassverband Schweiz')
 ```
 
-The attestation is governed by [JVS Vorstandsbeschluss 2026-05-04 (JVS-VS-2026-05-04-AMCP-01)](https://jassverband.ch).
+The attestation is governed by [JVS Vorstandsbeschluss 2026-06-10 (JVS-VS-2026-06-10-AMCP-01)](https://jassverband.ch/documents/vorstandsbeschluesse/2026-06-10-amcp-attestation.pdf) — the signed board resolution PDF, whose SHA-256 digest is anchored in the credential's `termsOfUse.digestSRI`.
 
 ---
 
@@ -186,7 +190,7 @@ Feedback and adoption inquiries: open an [issue](https://github.com/remoprinz/ja
 
 - **MCP Operator:** [JassWiki](https://jasswiki.ch) (curator: Remo Prinz, [remo@jassverband.ch](mailto:remo@jassverband.ch))
 - **Attestor:** [Jassverband Schweiz (JVS)](https://jassverband.ch) — `did:web:jassverband.ch`
-- **Co-Founder JassWiki:** Fabian Cadonau ([Trumpf-As.ch](https://trumpf-as.ch))
+- **Co-Curator JassWiki:** Fabian Cadonau ([Trumpf-As.ch](https://trumpf-as.ch))
 
 ---
 

@@ -407,11 +407,10 @@ A live production reference implementation is operated jointly by the Jassverban
 | Authority DID document | `https://jassverband.ch/.well-known/did.json` |
 | Attestation VC | `https://jassverband.ch/.well-known/mcp-authority.json` |
 | MCP server endpoint (Streamable HTTP) | `https://jasswiki.ch/mcp/http` |
-| MCP server endpoint (SSE legacy) | `https://jasswiki.ch/mcp/sse` |
 | Server manifest | `https://jasswiki.ch/.well-known/mcp.json` |
 | Server card (Glama-compatible) | `https://jasswiki.ch/.well-known/mcp/server-card.json` |
-| Official MCP Registry entry | `https://registry.modelcontextprotocol.io/v0/servers/ch.jassverband/jasswiki` |
-| Operating board resolution | `JVS-VS-2026-05-04-AMCP-01` |
+| Official MCP Registry entry | `https://registry.modelcontextprotocol.io/v0/servers?search=ch.jassverband/jasswiki` |
+| Operating board resolution | [`JVS-VS-2026-06-10-AMCP-01`](https://jassverband.ch/documents/vorstandsbeschluesse/2026-06-10-amcp-attestation.pdf) |
 | Public submission repository | `https://github.com/remoprinz/jasswiki-mcp` |
 
 ### 8.1 Verification Example (Python)
@@ -543,7 +542,7 @@ Remo Prinz — Founder, Agentic Relations (`https://agenticrelations.ch`)
 **Reference Implementation Operator:**
 Jassverband Schweiz (Swiss Jass Federation)
 `did:web:jassverband.ch`
-Resolution `JVS-VS-2026-05-04-AMCP-01`
+Resolution `JVS-VS-2026-06-10-AMCP-01`
 
 **Co-Curator:**
 Fabian Cadonau — JassWiki / Trumpf-As.ch
