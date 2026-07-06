@@ -505,7 +505,7 @@ The following items are deferred from v0.1:
 7. **Auto-renewal:** A pattern for automated attestation refresh ahead of `validUntil` expiry, with smooth supersession.
 8. **Negative attestations:** A pattern for declaring that an MCP server is NOT operated by an organisation (counter-attestation against impersonation).
 
-Contributions are welcomed at `https://github.com/remoprinz/jasswiki-mcp/issues` or via direct contact at `architect@agenticrelations.ch`.
+Contributions are welcomed at `https://github.com/remoprinz/jasswiki-mcp/issues` or via direct contact at `remo@agenticrelations.ch`.
 
 ---
 
@@ -537,7 +537,7 @@ Contributions are welcomed at `https://github.com/remoprinz/jasswiki-mcp/issues`
 
 **Architect & Specification Owner:**
 Remo Prinz — Founder, Agentic Relations (`https://agenticrelations.ch`)
-`architect@agenticrelations.ch`
+`remo@agenticrelations.ch`
 
 **Reference Implementation Operator:**
 Jassverband Schweiz (Swiss Jass Federation)

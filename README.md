@@ -182,7 +182,7 @@ The contribution of AMCP is the *combination* — specifying how an organisation
 
 The methodology applies to any organisation, federation, public-sector body, or association that wants to become a cryptographically verifiable knowledge source in the agentic web.
 
-Feedback and adoption inquiries: open an [issue](https://github.com/remoprinz/jasswiki-mcp/issues) or contact `architect@agenticrelations.ch`.
+Feedback and adoption inquiries: open an [issue](https://github.com/remoprinz/jasswiki-mcp/issues) or contact `remo@agenticrelations.ch`.
 
 ---
 
